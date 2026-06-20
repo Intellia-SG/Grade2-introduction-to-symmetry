@@ -1,0 +1,323 @@
+MIRROR CRYSTAL KINGDOM
+A Grade 2 Geometry & Symmetry Learning Adventure
+Product Requirements Document
+Geometry — Introduction to Symmetry
+
+Version 1.0  |  June 2026
+Prepared for: Curriculum, Design, Engineering, Animation & Audio Teams
+Reference Methodology: Equal (equal-tau.vercel.app)
+Reference Curriculum: intelliasg.com/courses/grade-2-math
+
+Table of Contents
+
+
+
+1. Executive Summary
+Mirror Crystal Kingdom is a gamified, story-driven mathematics learning experience that teaches Grade 2 students the foundations of geometric symmetry through discovery-based play rather than worksheets and rote instruction. The product translates a single, tightly-scoped curriculum strand — lines of symmetry, symmetrical and non-symmetrical figures, and the presence of symmetry in nature and the built world — into an emotionally engaging adventure in which children act as “Symmetry Explorers” restoring balance to a magical kingdom.
+The product is modeled on the learning methodology of Equal: one concept per screen, audio-synchronized narration, visual-first explanation, and a strict progression from guided simulation to independent practice to mastery. Every practice question is procedurally generated, so no two students ever see an identical worksheet, and the experience scales smoothly from a five-minute homework session to a full guided classroom lesson.
+This PRD defines the educational goals, learner experience, story and world design, simulation mechanics, gamification systems, assessment model, accessibility commitments, and success metrics required to take Mirror Crystal Kingdom from concept to a production-ready MVP.
+Why this matters:  Symmetry is traditionally taught with static handouts that ask children to imagine a fold or a reflection. Children at this age reason far more reliably about geometry when they can manipulate an object directly — fold it, mirror it, drag it — and immediately see the result. The product exists to replace imagined manipulation with real, interactive manipulation.
+2. Product Vision
+To make symmetry — an abstract spatial-reasoning concept — feel as tangible and intuitive to a seven-year-old as matching socks or folding paper, by embedding every lesson inside a warm, low-stakes fantasy adventure that rewards curiosity over correctness.
+Vision Pillars
+Discovery over instruction: Children find symmetry rules themselves through guided manipulation before any rule is stated aloud.
+One idea, one screen: Every screen teaches or practices exactly one micro-concept, eliminating cognitive overload.
+Story as scaffolding: The Mirror Crystal Kingdom narrative gives every activity a reason to exist, turning a 10-question problem set into a quest.
+Infinite, fair practice: Procedurally generated questions mean a struggling student can retry endlessly without memorizing answers, and a fast student is never bored by repeats.
+Global by design: Curriculum language, units, and examples map cleanly onto Common Core, Singapore Math, UK Key Stage 1, the Australian Curriculum, and CBSE/ICSE, so the same product serves classrooms worldwide.
+3. Educational Goals
+The product's educational goals are deliberately narrow and deep rather than broad and shallow. Mastery of one well-taught strand of geometry builds stronger transferable spatial reasoning than shallow coverage of many strands.
+Build an intuitive, embodied understanding of symmetry before introducing formal vocabulary.
+Develop the visual discrimination skill of distinguishing symmetrical from non-symmetrical figures at a glance.
+Teach students to locate and draw a vertical or horizontal line of symmetry accurately.
+Build fine-motor and spatial-reasoning skill through guided completion of mirrored figures.
+Connect classroom geometry to the real world by having students notice symmetry in butterflies, leaves, flowers, faces, and buildings.
+Foster a growth-oriented relationship with mathematics through low-stakes retry loops, encouraging narration, and visible progress.
+4. Learning Outcomes
+By the end of the module, a student should reliably be able to:
+Explain, in their own words, what it means for a shape or picture to be symmetrical.
+Sort a mixed set of shapes and pictures into “symmetrical” and “not symmetrical” groups.
+Identify whether a given line of symmetry is vertical or horizontal.
+Draw an accurate line of symmetry on a simple symmetrical figure.
+Complete the missing half of a symmetrical figure given one half and a mirror line.
+Point to at least three examples of symmetry found in nature or everyday life (e.g., a butterfly, a leaf, a building façade).
+Apply symmetry reasoning to a novel image they have not seen during instruction (transfer task).
+5. User Personas
+5.1 Students — “Ava, Age 7”
+Grade 2 student, reading independently but benefits heavily from audio narration.
+Plays mobile and tablet games at home; expects tapping and dragging to feel responsive and rewarding.
+Has a short attention span for any single screen (60–120 seconds) but will stay engaged across many short screens if a story is moving forward.
+Is motivated by visible collectibles (stickers, gems, badges) more than by abstract scores or percentages.
+5.2 Parents — “David, Parent of a Grade 2 Student”
+Wants confidence that screen time is producing real learning, not just entertainment.
+Appreciates printable worksheets he can review without logging into a dashboard.
+Values short session lengths that fit into a 15–20 minute homework window.
+5.3 Teachers — “Mrs. Chen, Grade 2 Classroom Teacher”
+Needs the content to map cleanly onto her existing curriculum standard, whichever one her school uses.
+Wants a class-level view of which students have mastered which sub-skill (line identification vs. figure completion).
+Uses the worksheet generator for differentiated homework — lower-difficulty sheets for students who are behind, challenge sheets for students who are ahead.
+6. Problem Statement
+Symmetry is conventionally taught through static worksheets: a printed shape, an instruction to “draw the line of symmetry,” and no immediate feedback. Children at this developmental stage struggle to mentally simulate a fold or reflection, and a wrong answer on paper offers no insight into why it was wrong. The result is a strand of geometry that is frequently mis-taught as memorization (“this butterfly is symmetrical because the teacher said so”) rather than understood as a spatial property a child can verify for themselves.
+Existing educational apps that do cover symmetry tend to bolt a quiz onto generic game mechanics (matching, drag-and-drop) without a coherent narrative or a true simulation of folding and mirroring. This leaves a gap for a product that treats the manipulative — the mirror, the fold, the reflection — as the primary learning tool, wrapped in a story compelling enough to sustain repeat play.
+7. Solution Overview
+Mirror Crystal Kingdom solves this by giving every symmetry concept a direct, physical-feeling manipulative: a draggable mirror line that shows a live reflection, a virtual fold animation, and a half-finished picture the student completes piece by piece. Each manipulative is introduced through a short narrated story beat, explored freely in an ungraded simulation, practiced with scaffolded feedback, and finally tested in an unscaffolded challenge — mirroring the proven Story → Exploration → Simulation → Guided Learning → Interactive Learning → Practice → Challenge → Assessment → Worksheet → Mastery flow detailed in Section 9.
+8. Curriculum Mapping
+All in-product concepts are drawn exclusively from the Geometry and Symmetry strand of Grade 2 mathematics. The table below maps each in-product concept to its equivalent treatment across five global curricula.
+In-Product Concept
+Common Core (USA)
+Singapore Math
+UK Key Stage 1
+Australian Curriculum
+CBSE / ICSE
+What is symmetry?
+2.G — reasoning with shapes & attributes
+Primary 2 — shape & space, basic symmetry intro
+Y2 — recognise line symmetry in patterns
+Y2 — identify symmetry in environment
+Grade 2 — EVS/Maths informal symmetry intro
+Vertical & horizontal lines of symmetry
+2.G.A — partitioning shapes
+Primary 2/3 — lines of symmetry in figures
+Y2/Y3 — horizontal & vertical line symmetry
+Y2/Y3 — identify line of symmetry
+Grade 2/3 — symmetry of simple figures
+Symmetrical vs. non-symmetrical shapes
+2.G.A.1 — shape attribute reasoning
+Primary 2 — sorting shapes by property
+Y2 — compare & sort 2D shapes
+Y2 — sort & classify shapes
+Grade 2 — shape classification
+Completing symmetrical figures
+2.G — composing & decomposing shapes
+Primary 3 — completing symmetric figures
+Y3 — complete a symmetric figure
+Y3 — reflect & complete a figure
+Grade 3 — mirror completion exercises
+Real-life symmetry
+Cross-curricular — math & science observation
+Primary 2 — symmetry in nature
+Y2 — symmetry in the everyday world
+Y2 — symmetry in nature & design
+Grade 2 — EVS connections to nature
+Where a concept formally belongs to a Grade 3 standard in a given curriculum (e.g., figure completion under UK or Singapore frameworks), it is included here as an enrichment / early-exposure activity rather than a graded mastery requirement, consistent with the product's goal of building durable intuition ahead of formal instruction.
+9. Learning Experience Framework
+Every concept in the product moves through the same ten-stage journey. This consistency is what allows young learners to predict “what happens next,” which lowers cognitive load and builds confidence even when the underlying math content is new.
+1. Story
+A short, fully narrated story beat introduces why this concept matters right now in the Mirror Crystal Kingdom — e.g., a shattered crystal needs a matching mirrored half before the bridge to Crystal Forest will reform.
+2. Exploration
+The student is handed the manipulative (a mirror, a fold, a set of tiles) with no objective and no wrong answers, and is simply invited to play with it for 20–30 seconds while a character narrates observations.
+3. Simulation
+The same manipulative is now attached to a small set of concrete objects (a butterfly, a leaf) so the student starts to notice the pattern of what folds evenly and what does not.
+4. Guided Learning
+The system narrates the rule explicitly for the first time (“when both sides match exactly, we call this symmetrical”), synchronized with a highlighted visual demonstration.
+5. Interactive Learning
+The student applies the rule with heavy visual scaffolding: hint arrows, a pulsing mirror line, and immediate corrective feedback.
+6. Practice
+Scaffolding is reduced. The student answers 3–5 procedurally generated questions with feedback after each attempt but no hints unless requested.
+7. Challenge
+A timed or score-based mini-game (e.g., “Repair the Crystal”) applies the same skill at a faster pace and slightly higher difficulty, with no hints.
+8. Assessment
+A short, unscaffolded check (4–6 items) measures whether the concept has been retained without any in-the-moment teaching.
+9. Worksheet
+A printable take-home worksheet regenerates the same skill in paper form, for offline reinforcement and parent/teacher visibility.
+10. Mastery
+Cumulative performance across simulation, practice, challenge, and assessment is rolled into a mastery score that unlocks the next world and is reported to teachers and parents.
+
+10. Gamified Story Design
+10.1 Story Arc
+Long ago, five enchanted Mirror Crystals kept the Mirror Crystal Kingdom in perfect balance — every bridge, garden, and building stood in flawless symmetry. One stormy night the Crystals shattered, and the kingdom's balance broke with them: bridges sit half-built, gardens grow lopsided, and the palace gates won't open. A small flying guide named Pip the Prism appears to recruit the player as a Symmetry Explorer, the only kind of hero who can see broken balance and repair it. Across five worlds the player restores one Mirror Crystal at a time, and a final, kingdom-wide celebration unlocks once all five are whole again.
+10.2 Characters
+Pip the Prism: A small, glowing crystal-winged guide who narrates story beats, celebrates successes, and gently reframes mistakes as “almost-balanced” attempts worth trying again.
+Emma, Liam, Sophia, Mike, Sarah, John: A rotating cast of fellow child Explorers met in each world, who model curiosity, ask the questions a player might be thinking, and occasionally need the player's help — reinforcing that mistakes are a normal, shared part of exploring.
+Queen Aria of Balance: The unseen-until-the-finale ruler of the kingdom, whose throne room (the Palace of Balance) is the final world, fully restored only once the player has mastered all five concepts.
+10.3 Worlds
+World
+Core Concept Taught
+Key Manipulative
+Butterfly Meadow
+What is symmetry? Recognizing balance
+Fold-the-Wing simulation
+Crystal Forest
+Symmetrical vs. non-symmetrical sorting
+Sorting baskets / leaf comparison
+Reflection Lake
+Vertical & horizontal lines of symmetry
+Draggable Mirror Explorer
+Mirror Mountain
+Completing symmetrical figures
+Reflection Painter & tile builder
+Palace of Balance
+Real-life symmetry & cumulative mastery
+Photo-style “spot the symmetry” hunt
+10.4 Missions
+Each world contains 3–4 missions that map directly to the ten-stage learning journey (Section 9): an opening story mission, one or two simulation/practice missions, a challenge mission (“Boss Battle” against an unbalanced kingdom creature such as the Wobbling Golem or the Crooked-Wing Moth), and a closing mission that repairs that world's shard of the Mirror Crystal.
+10.5 Rewards
+Crystal Wings — cosmetic upgrades to the player's Explorer avatar, earned per world completed.
+Symmetry Shields — badges awarded for specific mastery milestones (e.g., “Line Finder,” “Mirror Master”).
+Mirror Keys — unlock the next world's gate once the current world's crystal shard is restored.
+Reflection Gems — the soft-currency collectible earned from every completed activity, spendable on cosmetic customization.
+Explorer Titles — narrative honorifics (“Apprentice Explorer,” “Balance Keeper,” “Crystal Guardian”) tied to cumulative XP.
+10.6 Progression System
+Worlds unlock linearly (Butterfly Meadow → Crystal Forest → Reflection Lake → Mirror Mountain → Palace of Balance) so that concepts build on one another, but missions within an unlocked world can be played in any order and replayed freely for additional Reflection Gems. A visible Kingdom Map screen shows all five worlds and the current repair status of each Mirror Crystal, giving students and parents an at-a-glance sense of overall progress.
+11. Learning Simulation Design
+Simulations are the heart of the product: they are the moments where a child manipulates a real object rather than answering a question about one. Each simulation below is ungraded during the Exploration and Simulation stages and becomes the engine for graded items later in the journey.
+11.1 Discovering Symmetry (Fold Simulation)
+The student taps and drags a virtual fold line across a picture (e.g., a heart, a butterfly). As the fold line moves, the two halves of the image animate toward each other; when the fold line sits exactly on a true line of symmetry, the two halves visually “snap” together with a satisfying chime and sparkle. Off-line attempts show the two halves visibly overlapping unevenly, giving instant, ungraded visual feedback.
+11.2 Mirror Explorer
+A draggable mirror line sits across a half-drawn or full object. As the student drags the line, a live-rendered reflection updates in real time on the opposite side, so the student can directly compare the live reflection to the printed full image (for verification activities) or use the reflection itself as the answer (for completion activities).
+11.3 Symmetry Builder
+Students construct a symmetrical design using a palette of colored tiles and shape blocks on a grid split by a center line. Placing a tile on one side automatically previews where its mirrored counterpart would sit; the student then places the matching tile themselves, reinforcing the one-to-one mapping that defines symmetry.
+11.4 Complete the Picture
+Half of a figure is shown with a visible mirror line; 3–6 candidate puzzle pieces (some correct, some intentionally mismatched in size, rotation, or position) are offered below. The student drags the correct pieces into place to complete the mirrored half.
+11.5 Reflection Painter
+A free-draw canvas split by a center mirror line: whatever the student paints on one side is mirrored in real time on the other, letting them create whole symmetrical artwork (a crystal, a flower, a face) while directly experiencing cause-and-effect between their strokes and the produced reflection.
+11.6 Visual Manipulatives Library
+All simulations draw from a shared, reusable asset and interaction library so that new worlds or future grade levels can be built by recombining existing manipulatives rather than building new ones from scratch:
+Mirrors (draggable line + live reflection renderer)
+Butterfly wings, flowers, gems, and magic crystals (themed symmetrical objects)
+Tiles and shape blocks (grid-snapped symmetry builder pieces)
+Reflection water surfaces (Reflection Lake world's signature visual motif for the Mirror Explorer)
+12. Audio Learning System
+The product is audio-first: a child should be able to complete an entire world with the screen brightness low and still understand every instruction, because narration carries the primary instructional load and on-screen text is a supportive transcript rather than the primary channel.
+Human-like narration: Neural text-to-speech voices, selected and tuned for warmth and clarity rather than robotic precision, used for all narrator and Pip the Prism dialogue.
+Emotionally expressive delivery: Narration carries emotional inflection matched to story beats — concerned when a crystal shatters, delighted when a mirror line snaps into place.
+Character voices: Each recurring character (Pip, the rotating cast of fellow Explorers) has a distinct, consistent voice profile so children build a sense of familiarity across sessions.
+Scene-based storytelling: Narration is authored and recorded per scene, not per sentence, preserving natural pacing and pauses rather than stitched-together text-to-speech fragments.
+Concept explanations synchronized with visuals: Audio timestamps drive on-screen highlight and animation cues (see Section 18 in the TRD for the technical synchronization model), so a phrase like “watch the line glow” always lands at the exact moment the line begins to glow.
+Every screen includes a visible replay control so a child can re-hear narration as many times as needed, and a mute control for sessions where a parent or teacher prefers silent/captioned play.
+13. Practice System
+13.1 Guided Practice
+Scaffolded items with visible hint affordances (a pulsing mirror line, a faint preview of the correct reflection) shown automatically after a first incorrect attempt.
+13.2 Independent Practice
+Unscaffolded items in the same format as guided practice, used to confirm a skill is ready for assessment.
+13.3 Timed Challenges
+Short, upbeat rounds (45–60 seconds) where the student answers as many procedurally generated items as possible, rewarding both speed and accuracy with bonus Reflection Gems.
+13.4 Boss Battles
+End-of-world events where a kingdom creature presents an escalating sequence of mixed-format symmetry challenges; defeating the boss (reaching a target accuracy threshold) restores that world's Mirror Crystal shard.
+13.5 Mini Games
+Optional, lower-stakes games (e.g., a memory-match game pairing symmetrical objects with their mirrored half) available from the Kingdom Map for additional practice without affecting mastery scoring.
+13.6 Example Activities
+Find the symmetrical shape — select the symmetrical option from a set of 3–4 shapes.
+Draw the line of symmetry — drag the mirror line to the correct position on a given figure.
+Complete the mirror image — drag the correct missing piece(s) into the blank half of a figure.
+Repair the magical crystal pattern — a Boss Battle format combining sorting, line-placement, and completion in one escalating sequence.
+14. Question Generation System
+No question in the product is hand-authored and stored as a fixed answer key. Every item is generated at runtime from a parameterized template, guaranteeing unlimited replayability and removing any incentive to memorize answers rather than reason about them. Full technical generation logic is specified in the companion TRD; this section defines the product-level requirements for each question family.
+14.1 Symmetry Identification Questions
+Present a randomly selected and randomly oriented shape or themed object; the student classifies it as symmetrical or not. Distractor (non-symmetrical) shapes are generated by applying a controlled, randomized asymmetric distortion to an otherwise-symmetrical base shape, so distractors always look plausible rather than obviously wrong.
+14.2 Line of Symmetry Questions
+Present a symmetrical figure at a randomized rotation/position; the student identifies or draws whether its line of symmetry is vertical or horizontal (oblique lines are explicitly out of scope for Grade 2 and excluded from generation).
+14.3 Shape Completion Questions
+Present one half of a randomly generated symmetrical figure built from a themed shape library (crystals, flowers, gems); the student selects or places the correctly mirrored second half from a generated set of plausible distractor pieces.
+14.4 Real-Life Symmetry Questions
+Present a curated photographic or illustrated real-world image (butterfly, leaf, building façade) drawn from a themed asset pool with randomized selection; the student identifies whether and where symmetry appears.
+14.5 Challenge Questions
+Mixed-format items drawn at random from all four families above, used in Timed Challenges and Boss Battles to prevent pattern recognition based on question type.
+14.6 Adaptive Questions
+Question difficulty (object complexity, distractor subtlety, time pressure) scales based on the student's rolling accuracy within a session, as detailed in the Assessment Framework (Section 16).
+15. Gamification Framework
+System
+Purpose
+Example
+XP
+Tracks overall progress and drives Explorer Title progression
+Earned per completed activity, scaled by accuracy
+Coins
+Soft currency for cosmetic purchases
+Earned from challenges and daily play
+Stars
+Per-mission performance rating (1–3 stars)
+Awarded based on accuracy and hint usage
+Badges
+Recognize specific skill milestones
+“Line Finder,” “Mirror Master,” “Boss Defeated”
+Achievements
+Recognize broader behavioral milestones
+“5-Day Explorer Streak,” “All Worlds Visited”
+Leaderboards
+Optional, classroom-scoped, non-comparative-to-strangers
+Weekly class leaderboard by Stars earned
+Unlockables
+Cosmetic avatar items and world decorations
+Crystal Wings, hats, companion pets
+Character Progression
+Visual growth of the player's Explorer avatar
+New outfit pieces per world completed
+Reward Economy
+Ties Coins/Gems earned to cosmetic spend
+Reflection Gems redeemable in the Kingdom Shop
+Leaderboards are scoped to a single classroom or family group, never to the public internet, and emphasize personal-best and effort-based metrics (Stars, Streaks) over raw speed, consistent with the product's growth-mindset design goal.
+16. Assessment Framework
+16.1 Formative Assessment
+Continuous, low-stakes checks embedded in every Guided and Independent Practice activity; results feed the adaptive difficulty engine but are never shown to the student as a “test score.”
+16.2 Summative Assessment
+A short, unscaffolded checkpoint at the end of each world that determines whether that world's Mirror Crystal shard is restored, reported to parents/teachers as a mastery percentage per sub-skill.
+16.3 Adaptive Assessment
+Item difficulty within an assessment adjusts in real time: two correct answers in a row increase complexity (smaller/subtler shapes, faster timing); an incorrect answer decreases complexity and may insert a brief guided refresher before continuing.
+16.4 Mastery Tracking
+A per-student mastery profile tracks four sub-skills independently — symmetry recognition, line identification, figure completion, and real-world application — rather than a single blended score, so teachers can see precisely which sub-skill needs reinforcement.
+16.5 Knowledge Gap Detection
+When a student's accuracy on a specific sub-skill falls below a configurable threshold across a rolling window of attempts, the system automatically inserts a refresher Guided Learning screen before the next practice attempt and flags the sub-skill in the teacher report.
+17. Printable Worksheet System
+Every lesson completion triggers the option to generate a matching printable artifact, ensuring the digital learning is reinforced offline and remains visible to parents and teachers who prefer paper review.
+Printable Worksheets — a fresh, procedurally generated practice sheet matching the just-completed lesson's skill and difficulty.
+Homework Sheets — teacher- or parent-assignable sheets targeting a specific sub-skill, generated on demand.
+Challenge Sheets — higher-difficulty variants for students who have already reached mastery on a sub-skill.
+Answer Keys — automatically generated alongside every worksheet, never requiring manual authoring.
+Teacher Reports — a class-level PDF summarizing per-student mastery across the four tracked sub-skills.
+Worksheet Generation Flow
+Student, parent, or teacher selects a sub-skill and difficulty level (or accepts the system's recommended default based on current mastery).
+The same procedural generation engine used for in-app questions (Section 14) produces a fixed set of print-safe items.
+Items are laid out into a themed, illustrated worksheet template consistent with the Mirror Crystal Kingdom art style.
+A matching answer key is generated automatically from the same item data.
+Both documents are rendered to PDF and made available for download or direct printing.
+Worksheet Types
+Draw the line of symmetry
+Complete the picture
+Circle the symmetrical objects
+Symmetry coloring pages
+Symmetry puzzles
+18. Accessibility Requirements
+Text-to-Speech — all on-screen instructional text and question prompts are speakable on demand, not only the authored narration track.
+Closed Captions — every narrated line has a synchronized caption track, toggleable independent of audio.
+Keyboard Navigation — all interactive elements (including drag-based manipulatives) have a keyboard- or switch-accessible equivalent input path.
+Dyslexia Support — a dyslexia-friendly font option and adjustable text spacing for all on-screen text.
+Color Accessibility — all symmetry-state feedback (correct/incorrect, matched/unmatched) is conveyed through shape and motion as well as color, ensuring usability for color-vision-deficient students.
+Global Language Expansion Support — all narration scripts, UI strings, and worksheet templates are authored and stored in a structure that supports future localization without re-engineering.
+19. Success Metrics
+Metric
+Definition
+Target Signal
+Student Engagement
+Sessions per active student per week
+3+ sessions/week sustained over a month
+Retention
+Students returning within 7 days of first session
+≥ 60% 7-day return rate
+Completion
+Students completing all 5 worlds
+≥ 70% of students who complete World 1
+Accuracy
+Mean accuracy on Summative Assessments
+Rising trend across repeated attempts per student
+Learning Improvement
+Pre/post transfer-task accuracy
+Statistically meaningful gain post-module
+Time on Task
+Median session length
+10–20 minutes, aligned to attention-span design goal
+20. Future Roadmap
+20.1 Future Grade Expansion
+The Mirror Crystal Kingdom world structure and manipulative library are designed to extend beyond Grade 2 into a broader geometry curriculum, reusing the same story universe and core engines documented in the TRD.
+20.2 Additional Geometry Topics
+Shapes — deeper 2D and introductory 3D shape attributes
+Patterns — repeating and growing pattern recognition
+Transformations — slides, translations, and combined transformations
+Reflections — extending beyond a single mirror line to multi-line reflection
+Rotations — rotational symmetry as a natural sequel to line symmetry
+Tessellations — advanced pattern-and-symmetry enrichment for higher grades
+20.3 Future Features
+Multiplayer Learning — cooperative, classroom-scoped missions
+Teacher Dashboard — a dedicated web view of class-wide mastery and assignment tools
+AI Tutor — a conversational helper for students stuck on a specific sub-skill
+AR Geometry Exploration — camera-based real-world symmetry hunts using device AR capabilities

@@ -1,0 +1,288 @@
+MIRROR CRYSTAL KINGDOM
+A Grade 2 Geometry & Symmetry Learning Adventure
+Technical Requirements Document
+Geometry — Introduction to Symmetry
+
+Version 1.0  |  June 2026
+Prepared for: Frontend, Backend, Animation & QA Engineering
+Companion document to the Mirror Crystal Kingdom PRD
+Architecture inspired by Equal (equal-tau.vercel.app)
+
+Table of Contents
+
+
+
+1. System Architecture
+Mirror Crystal Kingdom follows a decoupled client/server architecture: a React single-page application owns all simulation rendering, narration playback, and gameplay state, while a stateless Node.js API handles authentication, persistence, procedural question/worksheet generation validation, and analytics ingestion. This split allows the simulation engines (Section 6) to run entirely client-side for zero-latency interaction, while mastery and progress data remain durable and shareable across devices.
+Architecture principle:  Anything that must feel instantaneous (dragging a mirror line, watching a fold animate) runs entirely on the client. Anything that must be durable or aggregated across sessions (mastery scores, worksheets, analytics) is owned by the backend.
+1.1 High-Level Components
+Client SPA — React 18 + TypeScript, owns all UI, simulation, audio, and gamification rendering.
+API Layer — Node.js + Express, REST endpoints for auth, progress, content generation seeds, and analytics.
+Primary Database — PostgreSQL, stores user, mastery, and content metadata.
+Cache / Session Layer — Redis, stores session state, leaderboard snapshots, and generation seeds for replay parity.
+Worksheet Service — a server-side rendering worker that converts generated question sets into print-ready PDFs.
+CDN — serves static audio, illustration, and animation assets close to the learner.
+2. Technical Stack
+2.1 Frontend
+React 18 with TypeScript
+Vite build tooling
+Tailwind CSS for layout and theming, with a dedicated animation/illustration layer for story and simulation screens
+Framer Motion for screen transitions, character animation, and reward celebrations
+Zustand (or equivalent lightweight store) for client-side gameplay/session state
+Howler.js for narration and sound-effect playback with timestamp event support
+2.2 Backend
+Node.js (LTS) with Express
+TypeScript across all backend services for shared type definitions with the client
+JSON Schema / Zod validation on all API boundaries
+2.3 Database
+PostgreSQL as the system of record for users, classrooms, mastery records, and content metadata
+Redis for session caching, leaderboard snapshots, and procedural-generation seed storage
+2.4 Analytics
+Event-based analytics pipeline (e.g., Segment-compatible event schema) feeding a warehouse for engagement and learning-outcome reporting
+2.5 Authentication
+JWT-based session tokens, short-lived access token + refresh token pair
+Classroom/family account model with child-safe, COPPA-aligned account creation flows (no direct PII collection from children)
+2.6 Hosting
+Frontend: static hosting via Vercel or Netlify with global CDN edge caching
+Backend: containerized Node.js services on AWS (ECS/Fargate) behind an Application Load Balancer
+Database: AWS RDS for PostgreSQL (Multi-AZ), AWS ElastiCache for Redis
+2.7 Deployment
+GitHub Actions CI/CD, environment-gated deploys (dev → staging → production)
+Infrastructure as code (Terraform) for reproducible AWS environments
+3. React Architecture
+The client follows a feature-first folder structure inspired by Equal's separation of story, simulation, and assessment concerns, so that a new world or grade level can be added as a largely self-contained feature module.
+src/
+  app/                  # App shell, routing, providers
+  components/           # Shared, presentational UI primitives
+  features/
+    story/               # Story beat screens, character dialogue rendering
+    simulation/
+      foldSimulation/
+      mirrorExplorer/
+      symmetryBuilder/
+      completeThePicture/
+      reflectionPainter/
+    assessment/          # Guided/independent practice, challenges, summative checks
+    worksheets/          # Worksheet request UI, PDF preview/download
+    gamification/        # XP, badges, leaderboards, reward economy UI
+  audio/
+    narrationEngine/     # Playback + timestamp event dispatch
+    soundEffects/
+  story/
+    worlds/               # Per-world content config (Butterfly Meadow, etc.)
+    characters/
+  assessment/
+    questionEngine/       # Client-side procedural generation + validation
+  animations/             # Shared Framer Motion variants and transitions
+  gamification/
+    engine/                # XP/badge/level calculation logic (shared w/ backend types)
+  analytics/
+    events/                # Typed event emitters
+  state/                  # Zustand stores (session, progress, audio)
+  api/                    # Typed API client
+  hooks/
+  utils/
+  types/
+4. UI/UX Architecture
+Every screen in the product implements the same five-beat internal structure, so the screen-rendering shell can be shared across all content types:
+Narration → Visual → Interaction → Reflection → Progress
+Screen Type
+Purpose
+Primary Interaction
+Story Screens
+Advance the Mirror Crystal Kingdom narrative
+Tap to advance dialogue, light choice taps
+Discovery Screens
+Ungraded first exposure to a manipulative
+Free drag/tap exploration, no scoring
+Simulation Screens
+Concept-specific manipulative tied to concrete objects
+Drag mirror line / fold line / tiles
+Guided Learning Screens
+Explicit rule statement synced to visuals
+Mostly passive, light tap-to-continue
+Practice Screens
+Scaffolded then unscaffolded item attempts
+Drag/tap/select with immediate feedback
+Challenge Screens
+Timed or escalating-difficulty rounds
+Rapid drag/tap under light time pressure
+Assessment Screens
+Unscaffolded mastery checks
+Drag/tap/select, no hints, no feedback until end
+Worksheet Screens
+Configure and generate a printable artifact
+Form selection → PDF preview/download
+Reward Screens
+Celebrate world/badge/mastery milestones
+Tap to collect, share/replay options
+5. Simulation Engine Design
+5.1 Symmetry Discovery Engine
+Owns the Fold Simulation. Given a base SVG/vector figure and its known symmetry axis (or axes), it computes, on every frame of a drag gesture, the alignment delta between the user's current fold-line position and the true axis, driving the snap/overlap visual feedback described in the PRD.
+5.2 Reflection Engine
+Powers the Mirror Explorer and Reflection Painter. Given a half-figure (as vector path data) and a mirror-line position, it computes the mirrored path in real time using a 2D affine reflection transform, re-rendering on every pointer-move event at 60fps.
+5.3 Shape Completion Engine
+Powers Complete the Picture and Symmetry Builder. Generates a base figure plus a deliberately constructed pool of distractor pieces (correct reflection, rotated reflection, scaled reflection, wrong-position reflection) and validates drag-and-drop placement against the true mirrored path within a configurable position/rotation tolerance appropriate for 7-year-old fine motor precision.
+5.4 Mirror Rendering Engine
+A shared rendering primitive used across all simulations to draw the mirror line itself (with its glow/snap visual states) independent of which higher-level engine is driving it, ensuring visual consistency across worlds.
+5.5 Animation Systems
+Framer Motion variants are defined per interaction outcome (snap-success, near-miss, reward-collect, character-celebrate) and shared across simulation and assessment screens so visual feedback language stays consistent everywhere a child encounters it.
+5.6 State Management
+Each simulation is a self-contained component owning its own local interaction state (drag position, current frame); only the outcome (success/failure, time taken, hints used) is written to the shared session store consumed by the gamification and assessment layers.
+5.7 Interaction Handling
+All drag interactions use the Pointer Events API (not separate mouse/touch handlers) for unified desktop, tablet, and Chromebook trackpad support, with debounced state writes to avoid re-render thrash during high-frequency drag updates.
+6. Audio Synchronization Engine
+Each narration audio file is paired with a timestamp-cue manifest authored alongside the recording, enabling visuals to react precisely to spoken narration rather than relying on fixed delays.
+{
+  "trackId": "butterfly_meadow_intro_01",
+  "audioUrl": "/audio/story/butterfly_meadow_intro_01.mp3",
+  "cues": [
+    { "atMs": 0,    "event": "showCharacter", "target": "pip" },
+    { "atMs": 1800, "event": "highlight",      "target": "mirrorLine" },
+    { "atMs": 3200, "event": "playAnimation",  "target": "wingFoldDemo" },
+    { "atMs": 5400, "event": "showCaption",    "captionId": "c1" }
+  ]
+}
+6.1 Narration Timing
+The narration engine fires cue events from the manifest above against the Howler.js playback clock; cues are dispatched through the same typed event bus consumed by simulation and story components, decoupling audio timing from rendering logic.
+6.2 Animation Sync
+Animation triggers consume cue events directly rather than using independent timers, guaranteeing that a phrase like “watch the line glow” and the corresponding glow animation never drift out of sync even under variable device performance.
+6.3 Subtitle Sync
+Caption cues reference pre-segmented caption text blocks; captions render and clear in lockstep with the same cue manifest used for animation, ensuring a single source of truth for timing.
+6.4 Character Voice System
+Each character has a registered voice profile (TTS voice ID, pitch/rate parameters) stored centrally, so narration generation and any future localization can swap voices without touching screen logic.
+6.5 Audio Queues
+A single global audio queue manager ensures narration, sound effects, and background music never overlap unintentionally; sound effects can duck background music automatically during key feedback moments (snap-success chime).
+6.6 Scene Progression
+A scene only advances to its next stage (Narration → Visual → Interaction → Reflection → Progress) once its required cues have fully fired or the child explicitly taps to skip, preventing premature interaction before instructions are heard.
+7. Random Question Generation Engine
+All question families described in the PRD (Section 14) are produced by a shared, server-validated, client-executable generation engine so that the same logic can run instantly on-device during gameplay and be re-run deterministically server-side for worksheet PDFs and answer-key generation.
+7.1 Algorithm Design
+Each question family is implemented as a generator function taking a difficulty tier and a seed, returning a fully specified item (figure definition, correct answer, distractor set, and rendering parameters). A shared base-shape library and a controlled randomized-distortion function (for generating plausible non-symmetrical distractors) are reused across all families.
+7.2 Difficulty Scaling
+Tier
+Shape Complexity
+Distractor Subtlety
+Time Pressure
+Tier 1 (Intro)
+Simple, large, high-contrast shapes
+Obviously asymmetrical distractors
+None
+Tier 2 (Core)
+Moderate complexity, themed objects
+Subtler distortions, near-miss distractors
+Light, optional
+Tier 3 (Challenge)
+Complex, multi-part figures
+Highly plausible near-symmetrical distractors
+Timed rounds / Boss Battles
+7.3 Randomization Logic
+A seeded pseudo-random number generator drives all randomized choices (shape selection, distortion magnitude, distractor positions), with the seed persisted per attempt so a given question instance can be regenerated identically server-side for grading or worksheet rendering.
+7.4 Validation Logic
+Client-submitted answers are re-validated server-side against the same seeded generation function before mastery scores are updated, preventing client-side tampering from affecting reported progress.
+7.5 Anti-Repetition Logic
+A rolling history of recently used base shapes/themes per student is tracked and excluded from the next N generations within a session, ensuring perceived variety even under random sampling.
+7.6 Adaptive Difficulty Logic
+A lightweight rolling-accuracy tracker (last 5 attempts per sub-skill) determines the next generated item's difficulty tier per the thresholds in the PRD's Adaptive Assessment section, recalculated after every submitted answer.
+8. Gamification Engine
+8.1 XP Logic
+XP is awarded per completed activity using a base value scaled by accuracy and inversely scaled by hints used, with diminishing returns on repeated replays of the same mission to discourage low-effort grinding.
+8.2 Reward Logic
+Reflection Gems and Coins are awarded from a shared reward-resolution function keyed to activity type (practice, challenge, boss battle), ensuring consistent payout logic across all worlds.
+8.3 Badge Logic
+Badges are defined declaratively as a set of trigger conditions (e.g., accuracy ≥ 90% across 10 Line of Symmetry items) evaluated against the student's mastery record after every relevant submission.
+8.4 Progress Logic
+World and Mirror Crystal shard completion is computed from the same per-sub-skill mastery thresholds used for Knowledge Gap Detection in the PRD, keeping “progress” and “mastery” definitions consistent across the product.
+8.5 Level System
+Explorer Titles map to cumulative XP bands defined in a single configuration table, allowing title thresholds to be tuned without code changes.
+8.6 Unlock Logic
+World unlocks are strictly linear and gated on the prior world's Mirror Crystal shard restoration; cosmetic unlockables are gated on Coin/Gem balance and are otherwise independent of learning progress.
+9. Worksheet Generation System
+9.1 PDF Generation
+A server-side rendering worker (headless Chromium or an equivalent server-side SVG-to-PDF pipeline) converts a generated question set into a themed, print-ready PDF using the same illustration assets as the in-app experience.
+9.2 Shape Generation
+Reuses the client-side shape generation functions from the Random Question Generation Engine (Section 7) server-side, guaranteeing visual and difficulty parity between in-app and printed items.
+9.3 Question Randomization
+Worksheet requests pass a difficulty tier and sub-skill to the same seeded generator used in-app, persisting the resulting seed so the matching answer key can be regenerated identically.
+9.4 Answer Key Generation
+Rendered automatically from the same item data as the worksheet itself; never separately authored, eliminating drift between worksheet and key.
+9.5 Export Logic
+Worksheets and answer keys are generated as separate PDF documents, downloadable independently so a teacher can distribute the worksheet without exposing the key.
+9.6 Print Optimization
+All worksheet templates are designed and tested against US Letter and A4 print dimensions with print-safe margins, grayscale-friendly illustration contrast, and no reliance on color alone to convey correctness state.
+10. Analytics System
+A typed event-emission layer on the client sends structured events to the backend analytics pipeline for every meaningful learning interaction, feeding both the Success Metrics defined in the PRD and the per-student mastery reporting consumed by teachers.
+Metric
+Event Source
+Accuracy
+Per-item submission events (practice, challenge, assessment)
+Session Duration
+Session start/heartbeat/end events
+Question Attempts
+Per-item submission events, including retries
+Retry Rate
+Derived: retries / total attempts per sub-skill
+Completion Rate
+World/mission completion events
+Engagement Metrics
+Session frequency, return visits, mini-game usage
+Learning Progress
+Mastery record deltas over time per sub-skill
+11. Performance Requirements
+Dimension
+Target
+Load Time
+First interactive screen in under 3 seconds on a mid-tier tablet over school Wi-Fi
+Animation FPS
+60fps sustained during all drag-based simulation interactions
+Audio Latency
+Narration playback begins within 150ms of screen entry
+API Response Time
+p95 under 300ms for progress/mastery read and write endpoints
+Question Generation Speed
+Client-side generation completes in under 50ms per item
+12. Mobile Responsiveness
+All simulation and assessment screens are designed and tested across tablet, mobile, desktop, and Chromebook form factors, with particular attention to drag-based manipulatives remaining precisely controllable on smaller touch targets.
+Tablet — primary target form factor; full-fidelity layout and largest touch targets
+Mobile — supported with simplified layout density and larger relative touch targets for small screens
+Desktop — mouse-driven drag interactions with equivalent precision to touch
+Chromebook — supported via Pointer Events API for trackpad and touchscreen Chromebooks alike
+13. Security Requirements
+13.1 Authentication
+Classroom/family account model with JWT access + refresh tokens; children do not directly create or manage credentials.
+13.2 Authorization
+Role-based access (student, parent, teacher, admin) enforced at the API layer; teachers can only access mastery data for students within their own classroom.
+13.3 Data Protection
+All data encrypted in transit (TLS 1.2+) and at rest (AES-256 on RDS and backups); no third-party advertising or tracking SDKs included in the client.
+13.4 Student Privacy
+COPPA- and equivalent-region-aligned data minimization: no direct collection of a child's full name, photo, or precise location; account creation and consent flows are managed at the parent/teacher account level.
+13.5 Secure APIs
+Rate limiting and request validation (Zod schemas) on all public endpoints; server-side re-validation of all question answers as described in Section 7.4 to prevent score tampering.
+14. Deployment Architecture
+14.1 Frontend Deployment
+Static build deployed via Vercel or Netlify with global CDN edge caching and preview deployments per pull request.
+14.2 Backend Deployment
+Containerized Node.js services on AWS ECS/Fargate behind an Application Load Balancer, with blue/green deploys to avoid downtime during releases.
+14.3 Database Deployment
+AWS RDS for PostgreSQL in Multi-AZ configuration with automated daily backups; AWS ElastiCache for Redis as a managed cluster.
+14.4 CDN
+CloudFront (or platform-native CDN) fronting all static audio, illustration, and animation assets to minimize narration playback latency globally.
+14.5 Monitoring
+Application performance monitoring (e.g., CloudWatch + an APM tool) tracking API latency, error rates, and infrastructure health, with alerting on p95 latency or error-rate threshold breaches.
+14.6 Logging
+Centralized structured logging across all backend services, retained per data-protection policy, with no student-identifying content logged in plaintext.
+15. Development Milestones
+Phase 1 — Core Story + Symmetry Discovery
+Build the app shell, narration engine, Butterfly Meadow world, and the Fold Simulation (Symmetry Discovery Engine). Goal: a child can complete the first story-to-mastery loop for “what is symmetry.”
+Phase 2 — Interactive Simulations
+Build the remaining four simulation engines (Mirror Explorer, Symmetry Builder, Complete the Picture, Reflection Painter) and their corresponding worlds (Crystal Forest, Reflection Lake, Mirror Mountain).
+Phase 3 — Assessment + Gamification
+Build the Random Question Generation Engine, the full Practice/Challenge/Boss Battle system, and the Gamification Engine (XP, badges, rewards, Kingdom Map progression).
+Phase 4 — Worksheet Generation + Analytics
+Build the Worksheet Generation Service, teacher reporting, and the full analytics event pipeline; complete the Palace of Balance world and cumulative mastery reporting.
+MVP
+Phases 1–2 complete with at least a partial assessment loop: a child can play through Butterfly Meadow, Crystal Forest, and Reflection Lake end-to-end with working narration, simulations, and basic mastery tracking.
+Beta
+All five worlds playable end-to-end, full gamification and worksheet generation live, analytics pipeline collecting real classroom data from a limited pilot group of schools.
+Production
+Performance, accessibility, and security requirements fully verified at scale; teacher dashboard reporting and parent-facing worksheet flows hardened for general release.
