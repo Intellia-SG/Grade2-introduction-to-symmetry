@@ -41,7 +41,7 @@ export default function IntroScreen({ onStart, audioEnabled }) {
 
       {/* Title */}
       <h1 className="intro-title">
-        <span style={{ color: 'var(--blue-light)' }}>Mirror Crystal Kingdom</span>
+        <span style={{ color: 'var(--blue-light)' }}>Introduction to Symmetry</span>
       </h1>
       <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', marginTop: 6, fontFamily: 'var(--font-display)' }}>
         Act 1 · Introduction to Geometry & Line Symmetry

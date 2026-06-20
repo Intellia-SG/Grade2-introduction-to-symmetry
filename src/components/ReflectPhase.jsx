@@ -262,7 +262,7 @@ export default function ReflectPhase({ onComplete, audioEnabled, sessionData = {
         </div>
 
         <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: '12px 0' }}>
-          This certifies that you have successfully completed the <strong>Mirror Crystal Kingdom</strong> geometry challenges!
+          This certifies that you have successfully completed the <strong>Introduction to Symmetry</strong> geometry challenges!
         </p>
 
         <div className="cert-stats">
