@@ -82,11 +82,11 @@ export default function App() {
           <div style={{ width: 44 }} />
         )}
 
-        {/* Phase Indicator Navigation (matches original Equal platform HUD) */}
-        {phaseIndex > 0 && phaseIndex < 5 && (
+        {/* journey bar with all 5 learning phases */}
+        {phaseIndex > 0 && phaseIndex <= 5 && (
           <div className="journey-bar">
-            {['Wonder', 'Story', 'Simulate', 'Play'].map((label, idx) => {
-              const stepNum = idx + 1; // 1-indexed for wonder/story/simulate/play
+            {['Wonder', 'Story', 'Simulate', 'Practice', 'Reflect'].map((label, idx) => {
+              const stepNum = idx + 1;
               const active = phaseIndex === stepNum;
               const completed = phaseIndex > stepNum;
               return (
@@ -95,57 +95,63 @@ export default function App() {
                     <span>{completed ? '✓' : stepNum}</span>
                     <span>{label}</span>
                   </div>
-                  {idx < 3 && <span className="journey-divider">/</span>}
+                  {idx < 4 && <span className="journey-divider">/</span>}
                 </div>
               );
             })}
           </div>
         )}
-
-        <button className="audio-toggle-btn" onClick={handleToggleAudio} title="Toggle Speech Narration">
-          {audioEnabled ? '🔊 ON' : '🔇 OFF'}
-        </button>
       </div>
 
-      {/* Learning Phase Container */}
-      <div className="content-area">
-        {activePhase === 'intro' && (
-          <IntroScreen
-            onStart={nextPhase}
-            audioEnabled={audioEnabled}
-          />
-        )}
-        {activePhase === 'wonder' && (
-          <WonderPhase
-            onComplete={nextPhase}
-            audioEnabled={audioEnabled}
-          />
-        )}
-        {activePhase === 'story' && (
-          <StoryPhase
-            onComplete={nextPhase}
-            audioEnabled={audioEnabled}
-          />
-        )}
-        {activePhase === 'simulate' && (
-          <SimulatePhase
-            onComplete={nextPhase}
-            audioEnabled={audioEnabled}
-          />
-        )}
-        {activePhase === 'play' && (
-          <PlayPhase
-            onComplete={handlePlayComplete}
-            audioEnabled={audioEnabled}
-          />
-        )}
-        {activePhase === 'reflect' && (
-          <ReflectPhase
-            onComplete={handleReflectComplete}
-            audioEnabled={audioEnabled}
-            sessionData={sessionData}
-          />
-        )}
+      {/* Learning Phase Container — audio btn floats at top-right corner */}
+      <div className="content-area-wrapper">
+        <button
+          className="audio-toggle-btn audio-toggle-floating"
+          onClick={handleToggleAudio}
+          title="Toggle Speech Narration"
+        >
+          {audioEnabled ? '🔊' : '🔇'}
+        </button>
+
+        <div className="content-area">
+          {activePhase === 'intro' && (
+            <IntroScreen
+              onStart={nextPhase}
+              audioEnabled={audioEnabled}
+            />
+          )}
+          {activePhase === 'wonder' && (
+            <WonderPhase
+              onComplete={nextPhase}
+              audioEnabled={audioEnabled}
+            />
+          )}
+          {activePhase === 'story' && (
+            <StoryPhase
+              onComplete={nextPhase}
+              audioEnabled={audioEnabled}
+            />
+          )}
+          {activePhase === 'simulate' && (
+            <SimulatePhase
+              onComplete={nextPhase}
+              audioEnabled={audioEnabled}
+            />
+          )}
+          {activePhase === 'play' && (
+            <PlayPhase
+              onComplete={handlePlayComplete}
+              audioEnabled={audioEnabled}
+            />
+          )}
+          {activePhase === 'reflect' && (
+            <ReflectPhase
+              onComplete={handleReflectComplete}
+              audioEnabled={audioEnabled}
+              sessionData={sessionData}
+            />
+          )}
+        </div>
       </div>
     </div>
   );

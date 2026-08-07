@@ -3,11 +3,11 @@ import { narrate, stopNarration } from '../utils/audio';
 import { introNarration } from '../utils/narration';
 
 const JOURNEY_PHASES = [
-  { icon: '🔍', label: 'Wonder', desc: 'A balance mystery!' },
-  { icon: '📖', label: 'Story', desc: 'Restore the Mirror Crystals' },
-  { icon: '🧪', label: 'Simulate', desc: 'Fold, sort, & mirror shapes' },
-  { icon: '🎮', label: 'Play', desc: 'Four gamified worlds' },
-  { icon: '📓', label: 'Reflect', desc: "Review what you've learned" },
+  { icon: '🔍', label: 'Wonder',   desc: 'A mirror mystery!' },
+  { icon: '📖', label: 'Story',    desc: 'Restore the crystals' },
+  { icon: '🧪', label: 'Simulate', desc: 'Fold & mirror shapes' },
+  { icon: '🎮', label: 'Practice', desc: '40 fun challenges' },
+  { icon: '📓', label: 'Reflect',  desc: 'Quiz & review' },
 ];
 
 export default function IntroScreen({ onStart, audioEnabled }) {
@@ -34,68 +34,49 @@ export default function IntroScreen({ onStart, audioEnabled }) {
 
   return (
     <div className="intro-screen">
-      {/* Curriculum badge */}
+      {/* Grade badge */}
       <div className="intro-badge">
-        ✨  · Grade 2 Maths
+        ✨ &nbsp;Grade 2 Maths
       </div>
 
       {/* Title */}
-      <h1 className="intro-title">
-        <span style={{ color: 'var(--blue-light)' }}>Introduction to Symmetry</span>
-      </h1>
-      <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', marginTop: 6, fontFamily: 'var(--font-display)' }}>
-        Act 1 · Introduction to Geometry & Line Symmetry
+      <h1 className="intro-title">Introduction to Symmetry</h1>
+
+      {/* Subtitle */}
+      <p className="intro-subtitle">
+        Lines of Symmetry, Patterns &amp; Mirror Magic!
       </p>
 
-      {/* Mascot */}
-      <div className="mascot-container">
-        <div className="mascot">💎</div>
-        <div className="speech-bubble">
-          Let's restore balance to the kingdom! 🦋
-        </div>
+      {/* Description card */}
+      <div className="intro-desc-card">
+        Help <strong>Pip the Prism</strong> restore balance to the Mirror Crystal Kingdom by folding wings, sorting crystals &amp; painting mirrored patterns! 🦋
       </div>
 
-      {/* Description */}
-      <p className="intro-desc">
-        Help <strong style={{ color: 'var(--gold)' }}>Pip the Prism</strong> restore balance to the world by folding wings, sorting crystals, finding lines of symmetry, and painting mirrored patterns!
-      </p>
-
-      {/* Journey map */}
-      <div className="intro-journey-map">
-        <h3 className="intro-journey-title">Your Learning Journey</h3>
-        <div className="intro-journey-steps">
-          {JOURNEY_PHASES.map((p, i) => (
-            <div key={i} className="intro-journey-step">
-              <div className="intro-journey-icon">{p.icon}</div>
-              <div className="intro-journey-info">
-                <div className="intro-journey-label">{p.label}</div>
-                <div className="intro-journey-desc">{p.desc}</div>
-              </div>
-              {i < JOURNEY_PHASES.length - 1 && <div className="intro-journey-arrow">→</div>}
-            </div>
-          ))}
-        </div>
+      {/* Phase cards row */}
+      <div className="intro-phase-row">
+        {JOURNEY_PHASES.map((p, i) => (
+          <div key={i} className="intro-phase-card">
+            <div className="intro-phase-icon">{p.icon}</div>
+            <div className="intro-phase-label">{p.label}</div>
+            <div className="intro-phase-desc">{p.desc}</div>
+          </div>
+        ))}
       </div>
 
-      {/* CTA */}
-      <button className="btn btn-primary btn-lg intro-start-btn" onClick={handleStart} id="start-journey-btn">
+      {/* CTA Button */}
+      <button
+        className="intro-start-btn"
+        onClick={handleStart}
+        id="start-journey-btn"
+      >
         🚀 Begin Your Journey!
       </button>
 
-      {/* Feature cards */}
-      <div className="feature-cards">
-        <div className="feature-card">
-          <div className="feature-card-icon">🗺️</div>
-          <div className="feature-card-label">4 Themed Worlds</div>
-        </div>
-        <div className="feature-card">
-          <div className="feature-card-icon">🦋</div>
-          <div className="feature-card-label">Symmetry & Folding</div>
-        </div>
-        <div className="feature-card">
-          <div className="feature-card-icon">✨</div>
-          <div className="feature-card-label">Badges & XP</div>
-        </div>
+      {/* Feature badges */}
+      <div className="intro-feature-row">
+        <div className="intro-feature-badge">🗺️ 40 Questions</div>
+        <div className="intro-feature-badge">🦋 Line Symmetry</div>
+        <div className="intro-feature-badge">🏅 Badges &amp; XP</div>
       </div>
     </div>
   );
