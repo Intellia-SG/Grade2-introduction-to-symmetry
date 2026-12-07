@@ -202,11 +202,19 @@ body {
   gap: 6px;
   padding: 6px 14px;
   border-radius: 20px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--text-muted);
   font-family: var(--font-display);
   transition: var(--transition-normal);
+}
+
+.journey-step-indicator:hover:not(.active) {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .journey-step-indicator.active {
@@ -623,7 +631,6 @@ body {
   font-size: 3.5rem;
   font-weight: 800;
   color: #fff;
-  animation: spin 8s linear infinite;
 }
 
 .wonder-question-card {
